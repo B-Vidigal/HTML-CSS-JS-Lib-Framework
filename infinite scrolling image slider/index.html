@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infinite Scrolling Image Slider</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="box">
+    <div class="item" style="--img:url('img1.jpg');" data-text="Spider Man"></div>
+    <div class="item" style="--img:url('img2.jpg');" data-text="Iron Man"></div>
+    <div class="item" style="--img:url('img3.jpg');" data-text="Black Panther"></div>
+    <div class="item" style="--img:url('img4.jpg');" data-text="Black Widow"></div>
+    <div class="item" style="--img:url('img5.jpg');" data-text="Hulk"></div>
+    <div class="item" style="--img:url('img6.jpg');" data-text="Captain American"></div>
+    <div class="item" style="--img:url('img7.jpg');" data-text="Hawkeye"></div>
+    
+    <div class="item" style="--img:url('img1.jpg');" data-text="Spider Man"></div>
+    <div class="item" style="--img:url('img2.jpg');" data-text="Iron Man"></div>
+    <div class="item" style="--img:url('img3.jpg');" data-text="Black Panther"></div>
+    <div class="item" style="--img:url('img4.jpg');" data-text="Black Widow"></div>
+    <div class="item" style="--img:url('img5.jpg');" data-text="Hulk"></div>
+    <div class="item" style="--img:url('img6.jpg');" data-text="Captain American"></div>
+    <div class="item" style="--img:url('img7.jpg');" data-text="Hawkeye"></div>
+    
+    <div class="item" style="--img:url('img1.jpg');" data-text="Spider Man"></div>
+    <div class="item" style="--img:url('img2.jpg');" data-text="Iron Man"></div>
+    <div class="item" style="--img:url('img3.jpg');" data-text="Black Panther"></div>
+    <div class="item" style="--img:url('img4.jpg');" data-text="Black Widow"></div>
+    <div class="item" style="--img:url('img5.jpg');" data-text="Hulk"></div>
+    <div class="item" style="--img:url('img6.jpg');" data-text="Captain American"></div>
+    <div class="item" style="--img:url('img7.jpg');" data-text="Hawkeye"></div>
+  </div>
+
+  <script>
+    let box = document.querySelector('.box')
+
+    function moveNext() {
+      let items = document.querySelectorAll('.item')
+      box.appendChild(items[0])
+    }
+
+    function movePrev() {
+      let items = document.querySelectorAll('.item')
+      box.prepend(items[items.length - 1])
+    }
+
+    window.addEventListener('wheel', function (event) {
+      if (event.deltaY > 0) {
+        moveNext()
+      } else {
+       movePrev() 
+      }
+    })
+  </script>
+</body>
+</html>
